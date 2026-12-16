@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="jshERP-Dev" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.jsh.erp.ErpApplication" />
+    <module name="jshERP-boot" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/jshERP-boot" />
+    <option name="VM_PARAMETERS" value="-Dlogs.home=./local-data/logs -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=dockerdev --spring.config.additional-location=file:../deploy/application-dockerdev.yml,file:../deploy/.idea-db.properties" />
+    <shortenClasspath name="MANIFEST" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

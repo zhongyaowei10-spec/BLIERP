@@ -1,0 +1,7 @@
+**
+!jshERP-boot/pom.xml
+!jshERP-boot/src/**
+!deploy/check.sh
+
+jshERP-boot/src/main/resources/application*.yml
+!deploy/application.yml

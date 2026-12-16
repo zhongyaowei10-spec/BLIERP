@@ -1,0 +1,8 @@
+**
+!jshERP-web/package.json
+!jshERP-web/babel.config.js
+!jshERP-web/vue.config.js
+!jshERP-web/.eslintignore
+!jshERP-web/public/**
+!jshERP-web/src/**
+!deploy/nginx.conf

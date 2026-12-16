@@ -1,0 +1,13 @@
+services:
+  mysql:
+    extends:
+      file: compose.dev.yaml
+      service: mysql
+  redis:
+    extends:
+      file: compose.dev.yaml
+      service: redis
+  web:
+    profiles: ["full"]
+  api:
+    profiles: ["full"]
