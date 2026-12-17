@@ -1,11 +1,14 @@
 package com.jsh.erp.controller;
 
+import com.jsh.erp.utils.ReportQueryValidator;
+
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.jsh.erp.base.BaseController;
 import com.jsh.erp.base.TableDataInfo;
 import com.jsh.erp.constants.BusinessConstants;
 import com.jsh.erp.constants.ExceptionConstants;
+import com.jsh.erp.constants.OrderEnum;
 import com.jsh.erp.datasource.entities.DepotHead;
 import com.jsh.erp.datasource.entities.DepotHeadVo4Body;
 import com.jsh.erp.datasource.vo.DepotHeadVo4InDetail;
@@ -28,10 +31,7 @@ import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.jsh.erp.utils.ResponseJsonUtil.returnJson;
 import static com.jsh.erp.utils.ResponseJsonUtil.returnStr;
@@ -225,6 +225,14 @@ public class DepotHeadController extends BaseController {
         BaseResponseInfo res = new BaseResponseInfo();
         Map<String, Object> map = new HashMap<String, Object>();
         try {
+            String queryError = ReportQueryValidator.validate(currentPage, pageSize, column, order,
+                    "createTime", "barCode", "operNumber", "unitPrice", "allPrice", "taxMoney");
+            if (queryError != null) {
+                res.code = 400;
+                res.data = queryError;
+                return res;
+            }
+            OrderEnum orderEnum = OrderEnum.convertStrToEnum(order);
             List<Long> depotList = new ArrayList<>();
             if(depotId != null) {
                 depotList.add(depotId);
@@ -236,6 +244,7 @@ public class DepotHeadController extends BaseController {
                     depotList.add(object.getLong("id"));
                 }
             }
+
             List<DepotHeadVo4InDetail> resList = new ArrayList<DepotHeadVo4InDetail>();
             String [] creatorArray = depotHeadService.getCreatorArray();
             if(creatorArray == null && organizationId != null) {
@@ -253,7 +262,7 @@ public class DepotHeadController extends BaseController {
             Boolean inOutManageFlag = systemConfigService.getInOutManageFlag();
             List<DepotHeadVo4InDetail> list = depotHeadService.findInOutDetail(beginTime, endTime, type, creatorArray, organArray, categoryList, forceFlag, inOutManageFlag,
                     StringUtil.toNull(materialParam), depotList, oId, StringUtil.toNull(number), creator, remark,
-                    StringUtil.safeSqlParse(column), StringUtil.safeSqlParse(order), (currentPage-1)*pageSize, pageSize);
+                    column, orderEnum, (currentPage-1)*pageSize, pageSize);
             int total = depotHeadService.findInOutDetailCount(beginTime, endTime, type, creatorArray, organArray, categoryList, forceFlag, inOutManageFlag,
                     StringUtil.toNull(materialParam), depotList, oId, StringUtil.toNull(number), creator, remark);
             map.put("total", total);
@@ -307,6 +316,14 @@ public class DepotHeadController extends BaseController {
         BaseResponseInfo res = new BaseResponseInfo();
         Map<String, Object> map = new HashMap<String, Object>();
         try {
+            String queryError = ReportQueryValidator.validate(currentPage, pageSize, column, order,
+                    "createTime", "barCode", "numSum", "priceSum");
+            if (queryError != null) {
+                res.code = 400;
+                res.data = queryError;
+                return res;
+            }
+            OrderEnum orderEnum = OrderEnum.convertStrToEnum(order);
             List<Long> depotList = new ArrayList<>();
             if(depotId != null) {
                 depotList.add(depotId);
@@ -327,7 +344,7 @@ public class DepotHeadController extends BaseController {
             Boolean forceFlag = systemConfigService.getForceApprovalFlag();
             Boolean inOutManageFlag = systemConfigService.getInOutManageFlag();
             List<DepotHeadVo4InOutMCount> list = depotHeadService.findInOutMaterialCount(beginTime, endTime, type, categoryList, forceFlag, inOutManageFlag,
-                    StringUtil.toNull(materialParam), depotList, organizationId, oId, StringUtil.safeSqlParse(column), StringUtil.safeSqlParse(order),
+                    StringUtil.toNull(materialParam), depotList, organizationId, oId, column, orderEnum,
                     (currentPage-1)*pageSize, pageSize);
             int total = depotHeadService.findInOutMaterialCountTotal(beginTime, endTime, type, categoryList, forceFlag, inOutManageFlag,
                     StringUtil.toNull(materialParam), depotList, organizationId, oId);
@@ -381,6 +398,14 @@ public class DepotHeadController extends BaseController {
         BaseResponseInfo res = new BaseResponseInfo();
         Map<String, Object> map = new HashMap<String, Object>();
         try {
+            String queryError = ReportQueryValidator.validate(currentPage, pageSize, column, order,
+                    "createTime", "barCode", "operNumber", "unitPrice", "allPrice");
+            if (queryError != null) {
+                res.code = 400;
+                res.data = queryError;
+                return res;
+            }
+            OrderEnum orderEnum = OrderEnum.convertStrToEnum(order);
             List<Long> depotList = new ArrayList<>();
             List<Long> depotFList = new ArrayList<>();
             if(depotId != null) {
@@ -416,7 +441,7 @@ public class DepotHeadController extends BaseController {
             Boolean forceFlag = systemConfigService.getForceApprovalFlag();
             List<DepotHeadVo4InDetail> list = depotHeadService.findAllocationDetail(beginTime, endTime, subType, StringUtil.toNull(number),
                     creatorArray, categoryList, forceFlag, StringUtil.toNull(materialParam), depotList, depotFList, remark,
-                    StringUtil.safeSqlParse(column), StringUtil.safeSqlParse(order), (currentPage-1)*pageSize, pageSize);
+                    column, orderEnum, (currentPage-1)*pageSize, pageSize);
             int total = depotHeadService.findAllocationDetailCount(beginTime, endTime, subType, StringUtil.toNull(number),
                     creatorArray, categoryList, forceFlag, StringUtil.toNull(materialParam), depotList, depotFList, remark);
             map.put("rows", list);

@@ -200,7 +200,7 @@
         },
         ipagination:{
           pageSize: 11,
-          pageSizeOptions: ['11', '21', '31', '101', '201', '301', '1001', '2001', '3001']
+          pageSizeOptions: ['11', '21', '31', '51', '101']
         },
         depotSelected:[],
         depotList: [],

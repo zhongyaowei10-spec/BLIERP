@@ -1,5 +1,7 @@
 package com.jsh.erp.service;
 
+import com.jsh.erp.constants.OrderEnum;
+
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.jsh.erp.constants.BusinessConstants;
@@ -856,7 +858,7 @@ public class DepotHeadService {
     public List<DepotHeadVo4InDetail> findInOutDetail(String beginTime, String endTime, String type, String[] creatorArray,
                                                       String[] organArray, List<Long> categoryList, Boolean forceFlag, Boolean inOutManageFlag,
                                                       String materialParam, List<Long> depotList, Integer oId, String number,
-                                                      Long creator, String remark, String column, String order, Integer offset, Integer rows) throws Exception{
+                                                      Long creator, String remark, String column, OrderEnum order, Integer offset, Integer rows) throws Exception{
         List<DepotHeadVo4InDetail> list = null;
         try{
             list =depotHeadMapperEx.findInOutDetail(beginTime, endTime, type, creatorArray, organArray, categoryList, forceFlag, inOutManageFlag,
@@ -900,7 +902,7 @@ public class DepotHeadService {
 
     public List<DepotHeadVo4InOutMCount> findInOutMaterialCount(String beginTime, String endTime, String type, List<Long> categoryList,
                                                                 Boolean forceFlag, Boolean inOutManageFlag, String materialParam,
-                                                                List<Long> depotList, Long organizationId, Integer oId, String column, String order,
+                                                                List<Long> depotList, Long organizationId, Integer oId, String column, OrderEnum order,
                                                                 Integer offset, Integer rows)throws Exception {
         List<DepotHeadVo4InOutMCount> list = null;
         try{
@@ -962,7 +964,7 @@ public class DepotHeadService {
 
     public List<DepotHeadVo4InDetail> findAllocationDetail(String beginTime, String endTime, String subType, String number,
                             String [] creatorArray, List<Long> categoryList, Boolean forceFlag, String materialParam, List<Long> depotList, List<Long> depotFList,
-                            String remark, String column, String order, Integer offset, Integer rows) throws Exception{
+                            String remark, String column, OrderEnum order, Integer offset, Integer rows) throws Exception{
         List<DepotHeadVo4InDetail> list = null;
         try{
             list =depotHeadMapperEx.findAllocationDetail(beginTime, endTime, subType, number, creatorArray, categoryList, forceFlag,

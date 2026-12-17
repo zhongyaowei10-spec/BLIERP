@@ -192,7 +192,7 @@
         },
         ipagination:{
           pageSize: 11,
-          pageSizeOptions: ['11', '21', '31', '101', '201']
+          pageSizeOptions: ['11', '21', '31', '51', '101']
         },
         organList: [],
         depotList: [],

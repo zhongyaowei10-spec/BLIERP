@@ -1,5 +1,7 @@
 package com.jsh.erp.service;
 
+import com.jsh.erp.constants.OrderEnum;
+
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
@@ -1378,7 +1380,7 @@ public class MaterialService {
     }
 
     public List<MaterialVo4Unit> getListWithStock(String priceLimit, List<Long> depotList, List<Long> idList, String position, String materialParam,
-                                                  Boolean moveAvgPriceFlag, Integer zeroStock, String column, String order,
+                                                  Boolean moveAvgPriceFlag, Integer zeroStock, String column, OrderEnum order,
                                                   Integer offset, Integer rows, HttpServletRequest request) throws Exception {
         Map<Long, BigDecimal> initialStockMap = new HashMap<>();
         List<MaterialInitialStockWithMaterial> initialStockList = getInitialStockWithMaterial(depotList);

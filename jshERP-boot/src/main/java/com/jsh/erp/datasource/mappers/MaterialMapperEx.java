@@ -1,5 +1,7 @@
 package com.jsh.erp.datasource.mappers;
 
+import com.jsh.erp.constants.OrderEnum;
+
 import com.jsh.erp.datasource.entities.*;
 import com.jsh.erp.datasource.vo.MaterialDepotStock;
 import com.jsh.erp.datasource.vo.MaterialVoSearch;
@@ -134,7 +136,7 @@ public interface MaterialMapperEx {
             @Param("materialParam") String materialParam,
             @Param("zeroStock") Integer zeroStock,
             @Param("column") String column,
-            @Param("order") String order,
+            @Param("order") OrderEnum order,
             @Param("offset") Integer offset,
             @Param("rows") Integer rows);
 

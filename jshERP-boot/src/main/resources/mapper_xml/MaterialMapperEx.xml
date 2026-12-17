@@ -695,17 +695,27 @@
         <if test="zeroStock == 0">
             having ifnull(sum(mcs.current_number),0)!=0
         </if>
-        <if test="column == 'createTime'">
-            order by m.id desc
-        </if>
-        <if test="column != 'createTime'">
-            <if test="column == 'mBarCode' or column == 'purchaseDecimal' or column == 'currentStock' or column == 'currentStockPrice' or column == 'currentWeight'">
-                order by ${column}
-                <if test="order == 'asc' or order == 'desc'">
-                    ${order}
-                </if>
-            </if>
-        </if>
+        <choose>
+            <when test='column == "createTime"'>
+                ORDER BY m.id DESC, mBarCode ASC, currentUnitPrice ASC
+            </when>
+            <otherwise>
+                ORDER BY
+                <choose>
+                    <when test='column == "mBarCode"'>mBarCode</when>
+                    <when test='column == "purchaseDecimal"'>purchaseDecimal</when>
+                    <when test='column == "currentStock"'>currentStock</when>
+                    <when test='column == "currentStockPrice"'>currentStockPrice</when>
+                    <when test='column == "currentWeight"'>currentWeight</when>
+                    <otherwise>mBarCode</otherwise>
+                </choose>
+                <choose>
+                    <when test='order != null and order.name() == "ASC"'>ASC</when>
+                    <otherwise>DESC</otherwise>
+                </choose>
+                , m.id DESC, mBarCode ASC, currentUnitPrice ASC
+            </otherwise>
+        </choose>
         <if test="offset != null and rows != null">
             limit #{offset},#{rows}
         </if>

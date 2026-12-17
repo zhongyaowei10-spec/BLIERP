@@ -1,5 +1,7 @@
 package com.jsh.erp.datasource.mappers;
 
+import com.jsh.erp.constants.OrderEnum;
+
 import com.jsh.erp.datasource.entities.DepotHead;
 import com.jsh.erp.datasource.vo.*;
 import org.apache.ibatis.annotations.Param;
@@ -60,7 +62,7 @@ public interface DepotHeadMapperEx {
             @Param("creator") Long creator,
             @Param("remark") String remark,
             @Param("column") String column,
-            @Param("order") String order,
+            @Param("order") OrderEnum order,
             @Param("offset") Integer offset,
             @Param("rows") Integer rows);
 
@@ -109,7 +111,7 @@ public interface DepotHeadMapperEx {
             @Param("creatorArray") String[] creatorArray,
             @Param("organArray") String[] organArray,
             @Param("column") String column,
-            @Param("order") String order,
+            @Param("order") OrderEnum order,
             @Param("offset") Integer offset,
             @Param("rows") Integer rows);
 
@@ -152,7 +154,7 @@ public interface DepotHeadMapperEx {
             @Param("depotFList") List<Long> depotFList,
             @Param("remark") String remark,
             @Param("column") String column,
-            @Param("order") String order,
+            @Param("order") OrderEnum order,
             @Param("offset") Integer offset,
             @Param("rows") Integer rows);
 

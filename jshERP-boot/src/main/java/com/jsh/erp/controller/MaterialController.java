@@ -1,5 +1,7 @@
 package com.jsh.erp.controller;
 
+import com.jsh.erp.constants.OrderEnum;
+
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.jsh.erp.base.BaseController;
@@ -751,6 +753,14 @@ public class MaterialController extends BaseController {
         BaseResponseInfo res = new BaseResponseInfo();
         Map<String, Object> map = new HashMap<>();
         try {
+            String queryError = ReportQueryValidator.validate(currentPage, pageSize, column, order,
+                    "createTime", "mBarCode", "purchaseDecimal", "currentStock", "currentStockPrice", "currentWeight");
+            if (queryError != null) {
+                res.code = 400;
+                res.data = queryError;
+                return res;
+            }
+            OrderEnum orderEnum = OrderEnum.convertStrToEnum(order);
             List<Long> idList = new ArrayList<>();
             List<Long> depotList = new ArrayList<>();
             if(categoryId != null){
@@ -770,7 +780,7 @@ public class MaterialController extends BaseController {
             String priceLimit = userService.getRoleTypeByUserId(userId).getPriceLimit();
             Boolean moveAvgPriceFlag = systemConfigService.getMoveAvgPriceFlag();
             List<MaterialVo4Unit> dataList = materialService.getListWithStock(priceLimit, depotList, idList, StringUtil.toNull(position), StringUtil.toNull(materialParam),
-                    moveAvgPriceFlag, zeroStock, StringUtil.safeSqlParse(column), StringUtil.safeSqlParse(order), (currentPage-1)*pageSize, pageSize, request);
+                    moveAvgPriceFlag, zeroStock, column, orderEnum, (currentPage-1)*pageSize, pageSize, request);
             int total = materialService.getListWithStockCount(priceLimit, depotList, idList, StringUtil.toNull(position), StringUtil.toNull(materialParam), zeroStock);
             MaterialVo4Unit materialVo4Unit= materialService.getTotalStockAndPrice(priceLimit, depotList, idList, StringUtil.toNull(position), StringUtil.toNull(materialParam), request);
             map.put("total", total);
